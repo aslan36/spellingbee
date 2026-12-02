@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spelling Bee Voice Trainer (5th & 6th Grade)</title>
+  <title>Spelling Bee Trainer</title>
   <style>
     body { font-family: Arial, sans-serif; background: #fef9e7; color: #2c3e50; display: flex; justify-content: center; padding: 20px; margin: 0; }
     .card { background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); max-width: 520px; width: 100%; padding: 25px; text-align: center; border-top: 8px solid #f1c40f; }
-    h1 { margin-top: 0; margin-bottom: 12px; color: #d35400; font-size: 1.5rem; }
+    h1 { margin: 0 0 12px; color: #d35400; font-size: 1.5rem; }
     .grade-bar { margin-bottom: 16px; }
-    select { padding: 8px 12px; font-size: 1rem; border-radius: 8px; border: 2px solid #f39c12; font-weight: bold; color: #2c3e50; background: #fffdf5; cursor: pointer; }
+    select { padding: 8px 12px; font-size: 1rem; border-radius: 8px; border: 2px solid #f39c12; font-weight: bold; background: #fffdf5; }
     .stats { display: flex; justify-content: space-between; background: #f8f9fa; padding: 10px 16px; border-radius: 8px; font-weight: bold; margin-bottom: 16px; }
     button { background: #3498db; color: #fff; border: none; padding: 12px 16px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 4px; }
-    button:hover { opacity: 0.9; }
     .btn-speak { background: #f39c12; }
     .btn-mic { background: #27ae60; font-size: 1.1rem; padding: 14px 22px; width: 85%; margin-top: 10px; }
     .btn-mic.listening { background: #e74c3c; }
@@ -28,7 +27,6 @@
 <div class="card">
   <h1>Spelling Bee Voice Trainer</h1>
   <div class="grade-bar">
-    <label for="gradeSelect"><strong>Select Test: </strong></label>
     <select id="gradeSelect">
       <option value="grade5">5th Grade (50 Words)</option>
       <option value="grade6" selected>6th Grade (50 Words)</option>
@@ -58,213 +56,216 @@
 <script>
 const wordBanks = {
   grade5: [
-    { word: "Halloween", pos: "noun", def: "the evening of October 31 observed by displaying jack-o-lanterns, dressing up, and trick-or-treating." },
-    { word: "compliment", pos: "verb", def: "to pay a formal expression of esteem, respect, affection, or admiration to." },
-    { word: "compromise", pos: "verb", def: "to come to a settlement or agreement by mutual concession." },
-    { word: "incident", pos: "noun", def: "an uncommon happening." },
-    { word: "Japanese", pos: "adjective", def: "characteristic of a country in eastern Asia made up of islands in the western Pacific." },
-    { word: "investment", pos: "noun", def: "the commitment of something other than money to a long-term interest or project." },
-    { word: "bifocals", pos: "plural noun", def: "eyeglasses with lenses having one part that corrects for near vision and one for distant vision." },
-    { word: "cutlery", pos: "noun", def: "tools used to cut, serve, and eat food." },
-    { word: "chisel", pos: "noun", def: "a tool consisting of a metal bar with a sharpened edge at one end used for chipping or carving." },
-    { word: "fundraiser", pos: "noun", def: "an event or campaign organized to collect or gather money." },
-    { word: "geologist", pos: "noun", def: "a specialist in the history of Earth and its life especially as recorded in rocks." },
-    { word: "bellowed", pos: "verb", def: "made a loud deep hollow prolonged sound." },
-    { word: "organism", pos: "noun", def: "a living being." },
-    { word: "quail", pos: "noun", def: "a migratory game bird of Europe, Asia, and Africa that is about seven inches long." },
-    { word: "atmosphere", pos: "noun", def: "the whole mass of air surrounding the earth." },
-    { word: "disappointment", pos: "noun", def: "the act or an instance of failing to come up to expectations." },
-    { word: "truant", pos: "adjective", def: "absent from school without permission." },
-    { word: "pamphlet", pos: "noun", def: "an unbound publication with a small number of pages." },
-    { word: "helium", pos: "noun", def: "a very light colorless inert gas used for inflating balloons." },
-    { word: "suggested", pos: "verb", def: "put an idea or proposition into the mind." },
-    { word: "chimpanzees", pos: "plural noun", def: "anthropoid apes of equatorial Africa that are smaller and more arboreal than gorillas." },
-    { word: "desperate", pos: "adjective", def: "arising from or indicative of extreme need or pressure of circumstance." },
-    { word: "annoyance", pos: "noun", def: "a source of irritation." },
-    { word: "interruption", pos: "noun", def: "an act of preventing one from proceeding by intrusive comment or action." },
-    { word: "concentrate", pos: "verb", def: "to bring or direct toward a common center or objective; to focus." },
-    { word: "pinata", alt: "piñata", pos: "noun", def: "a decorated vessel filled with candies, fruits, and gifts and hung up to be broken with sticks." },
-    { word: "territory", pos: "noun", def: "a geographical region that belongs to or is controlled by a political authority." },
-    { word: "stragglers", pos: "plural noun", def: "ones that depart from the company to which they belong or from the direct course." },
-    { word: "albino", pos: "noun", def: "any organism exhibiting deficient pigmentation." },
-    { word: "ridiculous", pos: "adjective", def: "unworthy of serious consideration; absurd; comical; preposterous." },
-    { word: "monorail", pos: "noun", def: "a single track for railway cars that usually sit over it or hang suspended from it." },
-    { word: "exploratory", pos: "adjective", def: "serving in or intended for an act of making a first or preliminary study." },
-    { word: "indigo", pos: "noun", def: "a dark grayish blue color." },
-    { word: "bratwurst", pos: "noun", def: "fresh pork sausage for frying or grilling." },
-    { word: "alphabetical", pos: "adjective", def: "proceeding according to the order of the letters of a language." },
-    { word: "integrity", pos: "noun", def: "strict adherence to a code of moral values; incorruptibility." },
-    { word: "Oregon", pos: "noun", def: "a state in the northwestern part of the U.S." },
-    { word: "rebuttal", pos: "noun", def: "the act of contradicting." },
-    { word: "prejudice", pos: "noun", def: "an irrational attitude of animosity or hostility focused against a person or group." },
-    { word: "solidarity", pos: "noun", def: "an entire union of interests and responsibilities in a group." },
-    { word: "calico", pos: "noun", def: "a blotched or spotted animal." },
-    { word: "sputnik", pos: "noun", def: "a man-made object or vehicle intended to orbit Earth or another celestial body." },
-    { word: "cartridge", pos: "noun", def: "a case for holding integrated circuits containing a computer program." },
-    { word: "segregation", pos: "noun", def: "the separation of a group of people based on their race, class, or ethnic group." },
-    { word: "tortillas", pos: "plural noun", def: "round thin cakes of unleavened cornmeal bread usually eaten hot with a topping or filling." },
-    { word: "civilian", pos: "noun", def: "a resident of a country who is not on active duty in one of the armed forces." },
-    { word: "fertilizer", alt: "fertiliser", pos: "noun", def: "a substance used to enrich soil." },
-    { word: "apprentice", pos: "noun", def: "a person who is in training to learn a trade from a skilled worker." },
-    { word: "synthetic", pos: "adjective", def: "produced by artificial processes; man-made." },
-    { word: "Caesar", pos: "noun", def: "a powerful ruler; a dictator." }
+    ["Halloween","noun","the evening of October 31 observed with jack-o-lanterns and trick-or-treating."],
+    ["compliment","verb","to pay a formal expression of esteem, respect, or admiration to."],
+    ["compromise","verb","to come to a settlement or agreement by mutual concession."],
+    ["incident","noun","an uncommon happening."],
+    ["Japanese","adjective","characteristic of a country in eastern Asia made up of islands."],
+    ["investment","noun","the commitment of something to a long-term interest or project."],
+    ["bifocals","plural noun","eyeglasses with lenses correcting for near and distant vision."],
+    ["cutlery","noun","tools used to cut, serve, and eat food."],
+    ["chisel","noun","a metal tool with a sharpened edge used for chipping or carving."],
+    ["fundraiser","noun","an event or campaign organized to collect or gather money."],
+    ["geologist","noun","a specialist in the history of Earth and its life recorded in rocks."],
+    ["bellowed","verb","made a loud deep hollow prolonged sound."],
+    ["organism","noun","a living being."],
+    ["quail","noun","a migratory game bird about seven inches long."],
+    ["atmosphere","noun","the whole mass of air surrounding the earth."],
+    ["disappointment","noun","the act or instance of failing to come up to expectations."],
+    ["truant","adjective","absent from school without permission."],
+    ["pamphlet","noun","an unbound publication with a small number of pages."],
+    ["helium","noun","a very light colorless inert gas used for inflating balloons."],
+    ["suggested","verb","put an idea or proposition into the mind."],
+    ["chimpanzees","plural noun","anthropoid apes of equatorial Africa smaller than gorillas."],
+    ["desperate","adjective","arising from extreme need or pressure of circumstance."],
+    ["annoyance","noun","a source of irritation."],
+    ["interruption","noun","an act of preventing one from proceeding by intrusive action."],
+    ["concentrate","verb","to bring or direct toward a common center; to focus."],
+    ["pinata","noun","a decorated vessel filled with candies hung up to be broken with sticks.","piñata"],
+    ["territory","noun","a geographical region controlled by a political authority."],
+    ["stragglers","plural noun","ones that depart from the company to which they belong."],
+    ["albino","noun","any organism exhibiting deficient pigmentation."],
+    ["ridiculous","adjective","unworthy of serious consideration; absurd or preposterous."],
+    ["monorail","noun","a single track for railway cars."],
+    ["exploratory","adjective","serving in or intended for making a first or preliminary study."],
+    ["indigo","noun","a dark grayish blue color."],
+    ["bratwurst","noun","fresh pork sausage for frying or grilling."],
+    ["alphabetical","adjective","proceeding according to the order of the letters of a language."],
+    ["integrity","noun","strict adherence to a code of moral values; incorruptibility."],
+    ["Oregon","noun","a state in the northwestern part of the U.S."],
+    ["rebuttal","noun","the act of contradicting."],
+    ["prejudice","noun","an irrational attitude of hostility focused against a person or group."],
+    ["solidarity","noun","an entire union of interests and responsibilities in a group."],
+    ["calico","noun","a blotched or spotted animal."],
+    ["sputnik","noun","a man-made object or vehicle intended to orbit Earth."],
+    ["cartridge","noun","a case for holding integrated circuits containing a computer program."],
+    ["segregation","noun","the separation of a group of people based on race, class, or ethnic group."],
+    ["tortillas","plural noun","round thin cakes of unleavened cornmeal bread."],
+    ["civilian","noun","a resident of a country who is not on active duty in the armed forces."],
+    ["fertilizer","noun","a substance used to enrich soil.","fertiliser"],
+    ["apprentice","noun","a person in training to learn a trade from a skilled worker."],
+    ["synthetic","adjective","produced by artificial processes; man-made."],
+    ["Caesar","noun","a powerful ruler; a dictator."]
   ],
   grade6: [
-    { word: "sorceress", pos: "noun", def: "a woman who practices black magic." },
-    { word: "glamorous", pos: "adjective", def: "characterized by bewitching intangible irresistibly magnetic charm." },
-    { word: "salamanders", pos: "plural noun", def: "small amphibians that resemble lizards, are covered with soft moist skin, and live in moist dark places." },
-    { word: "suspension", pos: "noun", def: "temporary forced withdrawal from the exercise of office, powers, or privileges as a member." },
-    { word: "singularity", pos: "noun", def: "an unusual manifestation or eccentricity in manner or behavior." },
-    { word: "fictitious", pos: "adjective", def: "of, relating to, suggestive of, or being an intentional fabrication." },
-    { word: "convertible", pos: "noun", def: "an automobile having a top that may be folded back, lowered, or removed." },
-    { word: "snarkiness", pos: "noun", def: "sarcastic, impertinent, or irreverent manner or tone." },
-    { word: "battalion", pos: "noun", def: "a considerable body of troops organized to act together; an army." },
-    { word: "collateral", pos: "adjective", def: "not resulting directly from an action or cause; indirect." },
-    { word: "initiation", pos: "noun", def: "the rites or ceremonies with which one is made a member of a sect or society." },
-    { word: "mascara", pos: "noun", def: "a cosmetic for covering the eyelashes and eyebrows." },
-    { word: "perimeter", pos: "noun", def: "the sum of the lengths of the line segments forming a polygon." },
-    { word: "precedent", pos: "noun", def: "something done or said that may serve as an example or rule to authorize a subsequent act." },
-    { word: "materialize", alt: "materialise", pos: "verb", def: "to come into actual existence." },
-    { word: "magnesium", pos: "noun", def: "a silver-white malleable metallic element that occurs abundantly in nature." },
-    { word: "meticulous", pos: "adjective", def: "commendably thorough or precise; strict." },
-    { word: "haddock", pos: "noun", def: "an important food fish usually smaller than the common cod with a dark spot behind the gills." },
-    { word: "hypothermia", pos: "noun", def: "subnormal temperature of the body." },
-    { word: "optometrist", pos: "noun", def: "a specialist in the examination of the eye for defects and prescription of correctional lenses." },
-    { word: "megahertz", pos: "noun", def: "a unit of frequency equal to one million cycles per second." },
-    { word: "cosmodrome", pos: "noun", def: "a Soviet aerospace center; especially a Soviet spacecraft launching installation." },
-    { word: "arthritis", pos: "noun", def: "inflammation of one or more joints due to infectious, metabolic, or constitutional causes." },
-    { word: "schnauzer", pos: "noun", def: "a dog of a breed of terriers with a long head, small ears, heavy eyebrows, and wiry coat." },
-    { word: "insurrection", pos: "noun", def: "an act or instance of revolting against civil or political authority or an established government." },
-    { word: "regolith", pos: "noun", def: "unconsolidated residual or transported material that overlies or covers the solid rock in place." },
-    { word: "pentathlete", pos: "noun", def: "one participating in an athletic contest involving participation in five different events." },
-    { word: "persnickety", pos: "adjective", def: "excessively meticulous; fussy." },
-    { word: "fascism", pos: "noun", def: "any program for setting up a centralized autocratic national regime with rigid censorship." },
-    { word: "pheasants", pos: "plural noun", def: "large, often long-tailed, and brilliantly colored birds of mostly terrestrial habits." },
-    { word: "predecessor", pos: "noun", def: "one who comes before in order of time; especially a person who previously occupied an office." },
-    { word: "Senegal", pos: "geographical entry", def: "country in western Africa on the Atlantic; a republic formerly a territory of French West Africa." },
-    { word: "reservoir", pos: "noun", def: "a place where water is collected and kept in quantity for use when wanted." },
-    { word: "duende", pos: "noun", def: "the power to attract through personal magnetism and charm." },
-{ word: "conscious", pos: "adjective", def: "mentally active; fully possessed of mental faculties; awake." },
-{ word: "Polaroid", pos: "noun", def: "used for a light-polarizing material used especially in eyeglasses and lamps to prevent glare." },
-{ word: "carrion", pos: "noun", def: "the decaying flesh of a dead animal." },
-{ word: "matrilineal", pos: "adjective", def: "relating to, based on, or tracing descent through the maternal line." },
-{ word: "piteously", pos: "adverb", def: "in a manner deserving mercy or compassion." },
-{ word: "arnica", pos: "noun", def: "the dried flower head of any herb of a large genus used for bruises, sprains, and swellings." },
-{ word: "elliptical", pos: "adjective", def: "of, relating to, or shaped like an elongated circle." },
-{ word: "glaucoma", pos: "noun", def: "a disease of the eye marked by increased pressure within the eyeball that damages the optic disk." },
-{ word: "iridium", pos: "noun", def: "a heavy silver-white metallic element used in hardening platinum for surgical instruments." },
-{ word: "adrenaline", pos: "noun", def: "a blood-pressure-raising hormone of the glands adjacent to the kidneys, used as a heart stimulant." },
-{ word: "cemetery", pos: "noun", def: "a graveyard; a burial ground." },
-{ word: "staccato", pos: "adjective", def: "marked by short clear-cut playing or singing of tones or chords." },
-{ word: "rendezvous", pos: "noun", def: "a meeting at an appointed place and time." },
-{ word: "romerillo", pos: "noun", def: "a South American herb whose flower heads yield a yellow dye." },
-{ word: "dachshund", pos: "noun", def: "a small dog of a breed of German origin having long drooping ears and short legs." },
-{ word: "Aeolus", pos: "noun", def: "the Greek god of the winds." }
-]
+    ["sorceress","noun","a woman who practices black magic."],
+    ["glamorous","adjective","characterized by bewitching irresistibly magnetic charm."],
+    ["salamanders","plural noun","small amphibians that resemble lizards and live in moist dark places."],
+    ["suspension","noun","temporary forced withdrawal from the exercise of office or privileges."],
+    ["singularity","noun","an unusual manifestation or eccentricity in manner or behavior."],
+    ["fictitious","adjective","of, relating to, or being an intentional fabrication."],
+    ["convertible","noun","an automobile having a top that may be folded back or removed."],
+    ["snarkiness","noun","sarcastic, impertinent, or irreverent manner or tone."],
+    ["battalion","noun","a considerable body of troops organized to act together; an army."],
+    ["collateral","adjective","not resulting directly from an action or cause; indirect."],
+    ["initiation","noun","the rites or ceremonies with which one is made a member of a society."],
+    ["mascara","noun","a cosmetic for covering the eyelashes and eyebrows."],
+    ["perimeter","noun","the sum of the lengths of the line segments forming a polygon."],
+    ["precedent","noun","something done or said that may serve as an example or rule."],
+    ["materialize","verb","to come into actual existence.","materialise"],
+    ["magnesium","noun","a silver-white malleable metallic element that occurs in nature."],
+    ["meticulous","adjective","commendably thorough or precise; strict."],
+    ["haddock","noun","an important food fish usually smaller than the common cod."],
+    ["hypothermia","noun","subnormal temperature of the body."],
+    ["optometrist","noun","a specialist in examining the eye and prescribing lenses."],
+    ["megahertz","noun","a unit of frequency equal to one million cycles per second."],
+    ["cosmodrome","noun","a Soviet aerospace center or spacecraft launching installation."],
+    ["arthritis","noun","inflammation of one or more joints."],
+    ["schnauzer","noun","a dog of a terrier breed with heavy eyebrows, mustache, and wiry coat."],
+    ["insurrection","noun","an act of revolting against civil or political authority."],
+    ["regolith","noun","unconsolidated residual material that covers solid rock in place."],
+    ["pentathlete","noun","one participating in an athletic contest with five different events."],
+    ["persnickety","adjective","excessively meticulous; fussy."],
+    ["fascism","noun","a centralized autocratic national regime with rigid censorship."],
+    ["pheasants","plural noun","large, long-tailed, brilliantly colored terrestrial birds."],
+    ["predecessor","noun","one who comes before in order of time or previously held an office."],
+    ["Senegal","geographical entry","country in western Africa on the Atlantic."],
+    ["reservoir","noun","a place where water is collected and kept in quantity."],
+    ["duende","noun","the power to attract through personal magnetism and charm."],
+    ["conscious","adjective","mentally active; fully possessed of mental faculties; awake."],
+    ["Polaroid","noun","a light-polarizing material used in eyeglasses and lamps to prevent glare."],
+    ["carrion","noun","the decaying flesh of a dead animal."],
+    ["matrilineal","adjective","relating to or tracing descent through the maternal line."],
+    ["piteously","adverb","in a manner deserving mercy or compassion."],
+    ["arnica","noun","dried flower heads of an herb used for bruises and sprains."],
+    ["elliptical","adjective","of, relating to, or shaped like an elongated circle."],
+    ["glaucoma","noun","a disease of the eye marked by increased pressure within the eyeball."],
+    ["iridium","noun","a heavy silver-white metallic element used in surgical instruments."],
+    ["adrenaline","noun","a blood-pressure-raising hormone used as a heart stimulant."],
+    ["cemetery","noun","a graveyard; a burial ground."],
+    ["staccato","adjective","marked by short clear-cut playing or singing of tones."],
+    ["rendezvous","noun","a meeting at an appointed place and time."],
+    ["romerillo","noun","a South American herb whose flower heads yield a yellow dye."],
+    ["dachshund","noun","a small dog breed of German origin with long ears and short legs."],
+    ["Aeolus","noun","the Greek god of the winds."]
+  ]
 };
-let words = [];
-let currentIndex = 0, score = 0, answered = false;
+let words = [], currentIndex = 0, score = 0, answered = false;
 const statusBox = document.getElementById("statusBox");
 const hintBox = document.getElementById("hintBox");
 const resultBox = document.getElementById("resultBox");
 const btnMic = document.getElementById("btnMic");
 const gradeSelect = document.getElementById("gradeSelect");
-function shuffleWords(list) {
-for (let i = list.length - 1; i > 0; i--) {
-const j = Math.floor(Math.random() * (i + 1));
-[list[i], list[j]] = [list[j], list[i]];
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
 }
+
+function loadGrade(sel) {
+  window.speechSynthesis.cancel();
+  const raw = sel === "all" ? [...wordBanks.grade5, ...wordBanks.grade6] : [...wordBanks[sel]];
+  words = raw.map(item => ({ word: item[0], pos: item[1], def: item[2], alt: item[3] || null }));
+  shuffle(words);
+  currentIndex = 0; score = 0; answered = false;
+  resultBox.className = "result";
+  hintBox.innerHTML = "Click <strong>Hear Word</strong> to start.";
+  statusBox.textContent = "Status: Ready";
+  document.getElementById("manualInput").value = "";
+  document.getElementById("progress").textContent = "Word: 1 / " + words.length;
+  document.getElementById("score").textContent = "Score: 0";
 }
-function loadGrade(selection) {
-window.speechSynthesis.cancel();
-if (selection === "all") {
-words = [...wordBanks.grade5, ...wordBanks.grade6];
-} else {
-words = [...wordBanks[selection]];
-}
-shuffleWords(words);
-currentIndex = 0;
-score = 0;
-answered = false;
-resultBox.className = "result";
-hintBox.innerHTML = "Click Hear Word to start.";
-statusBox.textContent = "Status: Ready";
-document.getElementById("manualInput").value = "";
-document.getElementById("progress").textContent = "Word: 1 / " + words.length;
-document.getElementById("score").textContent = "Score: 0";
-}
-gradeSelect.addEventListener("change", (e) => loadGrade(e.target.value));
+
+gradeSelect.addEventListener("change", e => loadGrade(e.target.value));
 loadGrade(gradeSelect.value);
+
 function speak(text) {
-statusBox.textContent = "Speaking...";
-if (!("speechSynthesis" in window)) { statusBox.textContent = "Error: Speech not supported."; return; }
-window.speechSynthesis.cancel();
-const msg = new SpeechSynthesisUtterance(text);
-msg.rate = 0.9;
-msg.onend = () => { statusBox.textContent = "Status: Ready"; };
-msg.onerror = (e) => { statusBox.textContent = "Audio error: " + e.error; };
-window.speechSynthesis.speak(msg);
+  statusBox.textContent = "Speaking...";
+  if (!("speechSynthesis" in window)) { statusBox.textContent = "Error: Speech not supported."; return; }
+  window.speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.rate = 0.9;
+  msg.onend = () => { statusBox.textContent = "Status: Ready"; };
+  msg.onerror = e => { statusBox.textContent = "Audio error: " + e.error; };
+  window.speechSynthesis.speak(msg);
 }
-function cleanSpelling(raw) {
-return raw.toLowerCase()
-.replace(/capital\s+|uppercase\s+|lowercase\s+/g, "")
-.replace(/double\s+([a-z])/g, "$1$1")
-.replace(/[\s-.,']/g, "");
+
+function clean(raw) {
+  return raw.toLowerCase()
+    .replace(/capital\s+|uppercase\s+|lowercase\s+/g, "")
+    .replace(/double\s+([a-z])/g, "$1$1")
+    .replace(/[\s\-\.,']/g, "");
 }
+
 function checkAnswer(raw) {
-const item = words[currentIndex];
-const attempt = cleanSpelling(raw);
-const target = item.word.toLowerCase();
-const alt = item.alt ? item.alt.toLowerCase() : null;
-if (attempt === target || (alt && attempt === alt)) {
-resultBox.className = "result correct";
-resultBox.innerHTML = "Right! " + item.word + "";
-speak("Correct!");
-if (!answered) { score++; answered = true; }
-} else {
-resultBox.className = "result wrong";
-resultBox.innerHTML = "Wrong. Heard: " + (attempt || "nothing") + "
-Correct: " + item.word + "";
-speak("Incorrect. The correct spelling is " + item.word);
-answered = true;
+  const item = words[currentIndex];
+  const attempt = clean(raw);
+  const target = item.word.toLowerCase();
+  const alt = item.alt ? item.alt.toLowerCase() : null;
+  if (attempt === target || (alt && attempt === alt)) {
+    resultBox.className = "result correct";
+    resultBox.innerHTML = "Right! <strong>" + item.word + "</strong>";
+    speak("Correct!");
+    if (!answered) { score++; answered = true; }
+  } else {
+    resultBox.className = "result wrong";
+    resultBox.innerHTML = "Wrong. Heard: <strong>" + (attempt || "nothing") + "</strong><br>Correct: <strong>" + item.word + "</strong>";
+    speak("Incorrect. The correct spelling is " + item.word);
+    answered = true;
+  }
+  document.getElementById("score").textContent = "Score: " + score;
 }
-document.getElementById("score").textContent = "Score: " + score;
-}
+
 document.getElementById("btnWord").onclick = () => speak("Your word is: " + words[currentIndex].word);
 document.getElementById("btnDef").onclick = () => {
-const item = words[currentIndex];
-hintBox.innerHTML = "" + item.pos + ": " + item.def;
-speak(item.pos + ". " + item.def);
+  const item = words[currentIndex];
+  hintBox.innerHTML = "<strong>" + item.pos + ":</strong> " + item.def;
+  speak(item.pos + ". " + item.def);
 };
 document.getElementById("btnNext").onclick = () => {
-currentIndex++;
-if (currentIndex >= words.length) {
-currentIndex = 0;
-shuffleWords(words);
-}
-answered = false;
-resultBox.className = "result";
-hintBox.innerHTML = "Click Hear Word to listen.";
-document.getElementById("manualInput").value = "";
-document.getElementById("progress").textContent = "Word: " + (currentIndex + 1) + " / " + words.length;
-speak("Your word is: " + words[currentIndex].word);
+  currentIndex++;
+  if (currentIndex >= words.length) { currentIndex = 0; shuffle(words); }
+  answered = false;
+  resultBox.className = "result";
+  hintBox.innerHTML = "Click <strong>Hear Word</strong> to listen.";
+  document.getElementById("manualInput").value = "";
+  document.getElementById("progress").textContent = "Word: " + (currentIndex + 1) + " / " + words.length;
+  speak("Your word is: " + words[currentIndex].word);
 };
 document.getElementById("btnCheck").onclick = () => {
-const val = document.getElementById("manualInput").value;
-if (val.trim()) checkAnswer(val);
+  const val = document.getElementById("manualInput").value;
+  if (val.trim()) checkAnswer(val);
 };
-document.getElementById("manualInput").addEventListener("keydown", (e) => {
-if (e.key === "Enter" && e.target.value.trim()) checkAnswer(e.target.value);
+document.getElementById("manualInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.value.trim()) checkAnswer(e.target.value);
 });
+
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SpeechRecognition) {
-const recognition = new SpeechRecognition();
-recognition.lang = "en-US";
-recognition.onstart = () => { btnMic.classList.add("listening"); btnMic.textContent = "Listening..."; statusBox.textContent = "Listening for letters..."; };
-recognition.onend = () => { btnMic.classList.remove("listening"); btnMic.textContent = "Spell Out Loud"; };
-recognition.onresult = (e) => { const s = e.results[0][0].transcript; statusBox.textContent = "Heard: " + s; checkAnswer(s); };
-recognition.onerror = (e) => { statusBox.textContent = "Mic Error: " + e.error; };
-btnMic.onclick = () => { window.speechSynthesis.cancel(); recognition.start(); };
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.onstart = () => { btnMic.classList.add("listening"); btnMic.textContent = "Listening..."; statusBox.textContent = "Listening for letters..."; };
+  recognition.onend = () => { btnMic.classList.remove("listening"); btnMic.textContent = "Spell Out Loud"; };
+  recognition.onresult = e => { const s = e.results[0][0].transcript; statusBox.textContent = "Heard: " + s; checkAnswer(s); };
+  recognition.onerror = e => { statusBox.textContent = "Mic Error: " + e.error; };
+  btnMic.onclick = () => { window.speechSynthesis.cancel(); recognition.start(); };
 } else {
-btnMic.onclick = () => { statusBox.textContent = "Voice recognition not supported here. Use Chrome or Edge."; };
+  btnMic.onclick = () => { statusBox.textContent = "Voice recognition not supported here. Use Chrome or Edge."; };
 }
+</script>
+</body>
+</html>
+
+  
