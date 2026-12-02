@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5th Grade Spelling Bee</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fef9e7; color: #2c3e50; display: flex; justify-content: center; padding: 20px; margin: 0; }
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); max-width: 520px; width: 100%; padding: 25px; text-align: center; border-top: 8px solid #f1c40f; }
+    h1 { margin-top: 0; color: #d35400; font-size: 1.5rem; }
+    .stats { display: flex; justify-content: space-between; background: #f8f9fa; padding: 10px 16px; border-radius: 8px; font-weight: bold; margin-bottom: 16px; }
+    button { background: #3498db; color: #fff; border: none; padding: 12px 16px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 4px; }
+    button:hover { opacity: 0.9; }
+    .btn-speak { background: #f39c12; }
+    .btn-mic { background: #27ae60; font-size: 1.1rem; padding: 14px 22px; width: 85%; margin-top: 10px; }
+    .btn-mic.listening { background: #e74c3c; }
+    .btn-next { background: #8e44ad; }
+    .box { background: #f4f6f7; padding: 12px; border-radius: 8px; margin: 14px 0; min-height: 24px; }
+    .result { font-size: 1.2rem; font-weight: bold; padding: 12px; border-radius: 8px; margin: 12px 0; display: none; }
+    .correct { background: #d4efdf; color: #1e8449; display: block; }
+    .wrong { background: #fadbd8; color: #922b21; display: block; }
+    input { padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; width: 60%; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>5th Grade Spelling Bee</h1>
+  <div class="stats">
+    <span id="progress">Word: 1 / 50</span>
+    <span id="score">Score: 0</span>
+  </div>
+  <div>
+    <button id="btnWord" class="btn-speak">Hear Word</button>
+    <button id="btnDef">Hear Definition</button>
+  </div>
+  <div class="box" id="hintBox">Click <strong>Hear Word</strong> to start.</div>
+  <button id="btnMic" class="btn-mic">Spell Out Loud</button>
+  <div class="box" id="statusBox">Status: Ready</div>
+  <div class="result" id="resultBox"></div>
+  <div>
+    <button id="btnNext" class="btn-next">Next Word</button>
+  </div>
+  <div style="margin-top: 18px; border-top: 1px solid #eee; padding-top: 12px;">
+    <input type="text" id="manualInput" placeholder="Or type spelling here..." />
+    <button id="btnCheck">Check</button>
+  </div>
+</div>
+<script>
+const words = [
+  { word: "Halloween", pos: "noun", def: "the evening of October 31 observed by displaying jack-o-lanterns, dressing up, and trick-or-treating." },
+  { word: "compliment", pos: "verb", def: "to pay a formal expression of esteem, respect, affection, or admiration to." },
+  { word: "compromise", pos: "verb", def: "to come to a settlement or agreement by mutual concession." },
+  { word: "incident", pos: "noun", def: "an uncommon happening." },
+  { word: "Japanese", pos: "adjective", def: "characteristic of a country in eastern Asia made up of islands in the western Pacific." },
+  { word: "investment", pos: "noun", def: "the commitment of something other than money to a long-term interest or project." },
+  { word: "bifocals", pos: "plural noun", def: "eyeglasses with lenses having one part that corrects for near vision and one for distant vision." },
+  { word: "cutlery", pos: "noun", def: "tools used to cut, serve, and eat food." },
+  { word: "chisel", pos: "noun", def: "a tool consisting of a metal bar with a sharpened edge at one end used for chipping or carving." },
+  { word: "fundraiser", pos: "noun", def: "an event or campaign organized to collect or gather money." },
+  { word: "geologist", pos: "noun", def: "a specialist in the history of Earth and its life especially as recorded in rocks." },
+  { word: "bellowed", pos: "verb", def: "made a loud deep hollow prolonged sound." },
+  { word: "organism", pos: "noun", def: "a living being." },
+  { word: "quail", pos: "noun", def: "a migratory game bird of Europe, Asia, and Africa that is about seven inches long." },
+  { word: "atmosphere", pos: "noun", def: "the whole mass of air surrounding the earth." },
+  { word: "disappointment", pos: "noun", def: "the act or an instance of failing to come up to expectations." },
+  { word: "truant", pos: "adjective", def: "absent from school without permission." },
+  { word: "pamphlet", pos: "noun", def: "an unbound publication with a small number of pages." },
+  { word: "helium", pos: "noun", def: "a very light colorless inert gas used for inflating balloons." },
+  { word: "suggested", pos: "verb", def: "put an idea or proposition into the mind." },
+  { word: "chimpanzees", pos: "plural noun", def: "anthropoid apes of equatorial Africa that are smaller and more arboreal than gorillas." },  
+  { word: "desperate", pos: "adjective", def: "arising from or indicative of extreme need or pressure of circumstance." },
+  { word: "annoyance", pos: "noun", def: "a source of irritation." },
+  { word: "interruption", pos: "noun", def: "an act of preventing one from proceeding by intrusive comment or action." },
+  { word: "concentrate", pos: "verb", def: "to bring or direct toward a common center or objective; to focus." },
+  { word: "pinata", alt: "piñata", pos: "noun", def: "a decorated vessel filled with candies, fruits, and gifts and hung up to be broken with sticks." },
+  { word: "territory", pos: "noun", def: "a geographical region that belongs to or is controlled by a political authority." },
+  { word: "stragglers", pos: "plural noun", def: "ones that depart from the company to which they belong or from the direct course." },
+  { word: "albino", pos: "noun", def: "any organism exhibiting deficient pigmentation." },
+  { word: "ridiculous", pos: "adjective", def: "unworthy of serious consideration; absurd; comical; preposterous." },
+  { word: "monorail", pos: "noun", def: "a single track for railway cars that usually sit over it or hang suspended from it." },
+  { word: "exploratory", pos: "adjective", def: "serving in or intended for an act of making a first or preliminary study." },
+  { word: "indigo", pos: "noun", def: "a dark grayish blue color." },
+  { word: "bratwurst", pos: "noun", def: "fresh pork sausage for frying or grilling." },
+  { word: "alphabetical", pos: "adjective", def: "proceeding according to the order of the letters of a language." },
+  { word: "integrity", pos: "noun", def: "strict adherence to a code of moral values; incorruptibility." },
+  { word: "Oregon", pos: "noun", def: "a state in the northwestern part of the U.S." },
+  { word: "rebuttal", pos: "noun", def: "the act of contradicting." },
+  { word: "prejudice", pos: "noun", def: "an irrational attitude of animosity or hostility focused against a person or group." },
+  { word: "solidarity", pos: "noun", def: "an entire union of interests and responsibilities in a group." },
+  { word: "calico", pos: "noun", def: "a blotched or spotted animal." },
+  { word: "sputnik", pos: "noun", def: "a man-made object or vehicle intended to orbit Earth or another celestial body." },
+  { word: "cartridge", pos: "noun", def: "a case for holding integrated circuits containing a computer program." },
+  { word: "segregation", pos: "noun", def: "the separation of a group of people based on their race, class, or ethnic group." },
+  { word: "tortillas", pos: "plural noun", def: "round thin cakes of unleavened cornmeal bread usually eaten hot with a topping or filling." },
+  { word: "civilian", pos: "noun", def: "a resident of a country who is not on active duty in one of the armed forces." },
+  { word: "fertilizer", alt: "fertiliser", pos: "noun", def: "a substance used to enrich soil." },
+  { word: "apprentice", pos: "noun", def: "a person who is in training to learn a trade from a skilled worker." },
+  { word: "synthetic", pos: "adjective", def: "produced by artificial processes; man-made." },
+  { word: "Caesar", pos: "noun", def: "a powerful ruler; a dictator." }
+];
+
+function shuffleWords(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+}
+
+shuffleWords(words);
+
+let currentIndex = 0, score = 0, answered = false;
+const statusBox = document.getElementById("statusBox");
+const hintBox = document.getElementById("hintBox");
+const resultBox = document.getElementById("resultBox");
+const btnMic = document.getElementById("btnMic");
+
+function speak(text) {
+  statusBox.textContent = "Speaking...";
+  if (!("speechSynthesis" in window)) { statusBox.textContent = "Error: Speech not supported."; return; }
+  window.speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.rate = 0.9;
+  msg.onend = () => { statusBox.textContent = "Status: Ready"; };
+  msg.onerror = (e) => { statusBox.textContent = "Audio error: " + e.error; };
+  window.speechSynthesis.speak(msg);
+}
+
+function cleanSpelling(raw) {
+  return raw.toLowerCase()
+    .replace(/capital\s+|uppercase\s+|lowercase\s+/g, "")
+    .replace(/double\s+([a-z])/g, "$1$1")
+    .replace(/[\s\-\.,']/g, "");
+}
+
+function checkAnswer(raw) {
+  const item = words[currentIndex];
+  const attempt = cleanSpelling(raw);
+  const target = item.word.toLowerCase();
+  const alt = item.alt ? item.alt.toLowerCase() : null;
+  if (attempt === target || (alt && attempt === alt)) {
+    resultBox.className = "result correct";
+    resultBox.innerHTML = "Right! <strong>" + item.word + "</strong>";
+    speak("Correct!");
+    if (!answered) { score++; answered = true; }
+  } else {
+    resultBox.className = "result wrong";
+    resultBox.innerHTML = "Wrong. Heard: <strong>" + (attempt || "nothing") + "</strong><br>Correct: <strong>" + item.word + "</strong>";
+    speak("Incorrect. The correct spelling is " + item.word);
+    answered = true;
+  }
+  document.getElementById("score").textContent = "Score: " + score;
+}
+
+document.getElementById("btnWord").onclick = () => speak("Your word is: " + words[currentIndex].word);
+document.getElementById("btnDef").onclick = () => {
+  const item = words[currentIndex];
+  hintBox.innerHTML = "<strong>" + item.pos + ":</strong> " + item.def;
+  speak(item.pos + ". " + item.def);
+};
+document.getElementById("btnNext").onclick = () => {
+  currentIndex++;
+  if (currentIndex >= words.length) {
+    currentIndex = 0;
+    shuffleWords(words);
+  }
+  answered = false;
+  resultBox.className = "result";
+  hintBox.innerHTML = "Click <strong>Hear Word</strong> to listen.";
+  document.getElementById("manualInput").value = "";
+  document.getElementById("progress").textContent = "Word: " + (currentIndex + 1) + " / " + words.length;
+  speak("Your word is: " + words[currentIndex].word);
+};
+document.getElementById("btnCheck").onclick = () => {
+  const val = document.getElementById("manualInput").value;
+  if (val.trim()) checkAnswer(val);
+};
+document.getElementById("manualInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.value.trim()) checkAnswer(e.target.value);
+});
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.onstart = () => { btnMic.classList.add("listening"); btnMic.textContent = "Listening..."; statusBox.textContent = "Listening for letters..."; };
+  recognition.onend = () => { btnMic.classList.remove("listening"); btnMic.textContent = "Spell Out Loud"; };
+  recognition.onresult = (e) => { const s = e.results[0][0].transcript; statusBox.textContent = "Heard: " + s; checkAnswer(s); };
+  recognition.onerror = (e) => { statusBox.textContent = "Mic Error: " + e.error; };
+  btnMic.onclick = () => { window.speechSynthesis.cancel(); recognition.start(); };
+} else {
+  btnMic.onclick = () => { statusBox.textContent = "Voice recognition not supported here. Use Chrome or Edge."; };
+}
+</script>
+</body>
+</html>
